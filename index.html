@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="title" content="Our Secret Love Page 💜">
+  <title>FOR AKI 💜</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">💖</text></svg>') 16 16, auto;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow:hidden;
+      background:linear-gradient(135deg,#3b0764,#6A0DAD,#8B5CF6,#EC4899);
+      height:100vh;
+      color:white;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle at top,#ffffff22,transparent 40%);
+      pointer-events:none;
+    }
+
+    .hidden{
+      display:none !important;
+    }
+
+    .fade{
+      animation:fadeIn .8s ease forwards;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:scale(.96);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    /* LOADER */
+
+    #loader{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      background:linear-gradient(135deg,#2e1065,#6A0DAD,#EC4899);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+    }
+
+    .spinner{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      border:6px solid #ffffff44;
+      border-top-color:#fff;
+      animation:spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    #loader h2{
+      font-family:'Great Vibes',cursive;
+      font-size:2.5rem;
+    }
+
+    /* PARTICLES */
+
+    .heart{
+      position:absolute;
+      color:#fff;
+      animation:float 10s linear infinite;
+      opacity:.6;
+      user-select:none;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) scale(.5);
+      }
+      to{
+        transform:translateY(-120vh) scale(1.4);
+      }
+    }
+
+    /* PASSCODE */
+
+    #lock-screen{
+      position:fixed;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      gap:25px;
+      z-index:20;
+      background:linear-gradient(135deg,#2e1065,#6A0DAD,#EC4899);
+      text-align:center;
+      padding:20px;
+    }
+
+    #lock-screen h1{
+      font-family:'Great Vibes',cursive;
+      font-size:3rem;
+      text-shadow:0 0 20px #ff9bd5;
+    }
+
+    .code-input{
+      width:220px;
+      padding:18px;
+      font-size:2rem;
+      text-align:center;
+      border:none;
+      border-radius:25px;
+      background:#ffffff22;
+      color:white;
+      outline:none;
+      letter-spacing:12px;
+      box-shadow:0 0 25px #ff69b4;
+      backdrop-filter:blur(8px);
+    }
+
+    .unlock-btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(45deg,#EC4899,#F43F5E);
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 0 18px #ff6ab7;
+      transition:.3s;
+    }
+
+    .unlock-btn:hover{
+      transform:scale(1.08);
+    }
+
+    /* MAIN APP */
+
+    #app{
+      width:100%;
+      height:100vh;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .section{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      pointer-events:none;
+      transition:.5s;
+      overflow-y:auto;
+      padding:100px 20px 120px;
+    }
+
+    .section.active{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .section-title{
+      font-family:'Great Vibes',cursive;
+      font-size:4rem;
+      text-align:center;
+      margin-bottom:30px;
+      text-shadow:0 0 20px #ff9ad8;
+    }
+
+    /* NAV */
+
+    .nav{
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:15px;
+      z-index:100;
+      backdrop-filter:blur(10px);
+      background:#ffffff18;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid #ffffff33;
+    }
+
+    .nav button{
+      width:62px;
+      height:62px;
+      border:none;
+      border-radius:50%;
+      background:linear-gradient(135deg,#EC4899,#8B5CF6);
+      color:white;
+      font-size:1.5rem;
+      cursor:pointer;
+      transition:.3s;
+      position:relative;
+      box-shadow:0 0 18px #ff89cb;
+    }
+
+    .nav button:hover{
+      transform:translateY(-6px) scale(1.08);
+    }
+
+    .tooltip{
+      position:absolute;
+      bottom:78px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#2e1065;
+      padding:8px 14px;
+      border-radius:12px;
+      white-space:nowrap;
+      font-size:.8rem;
+      opacity:0;
+      pointer-events:none;
+      transition:.3s;
+    }
+
+    .nav button:hover .tooltip{
+      opacity:1;
+    }
+
+    /* GALLERY */
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .photo{
+      overflow:hidden;
+      border-radius:40px;
+      border:4px solid #ffb1dd;
+      box-shadow:0 0 30px #ff74c8;
+      transform:translateY(30px);
+      opacity:0;
+      animation:photoFade .8s forwards;
+      cursor:pointer;
+      position:relative;
+    }
+
+    .photo:nth-child(2){animation-delay:.2s;}
+    .photo:nth-child(3){animation-delay:.4s;}
+    .photo:nth-child(4){animation-delay:.6s;}
+
+    @keyframes photoFade{
+      to{
+        transform:translateY(0);
+        opacity:1;
+      }
+    }
+
+    .photo img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      transition:.4s;
+    }
+
+    .photo:hover img{
+      transform:scale(1.1);
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:#000000dd;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:500;
+      opacity:0;
+      pointer-events:none;
+      transition:.4s;
+      padding:20px;
+    }
+
+    .lightbox.active{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .lightbox img{
+      max-width:90%;
+      max-height:70vh;
+      border-radius:25px;
+      border:5px solid #ff8fd4;
+    }
+
+    .quote{
+      margin-top:20px;
+      font-size:1.2rem;
+      text-align:center;
+    }
+
+    /* LETTER */
+
+    .letter-box{
+      max-width:900px;
+      margin:auto;
+      background:#fff4;
+      padding:40px;
+      border-radius:30px;
+      backdrop-filter:blur(12px);
+      border:2px solid #ffffff30;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .envelope{
+      width:120px;
+      height:80px;
+      background:#F43F5E;
+      margin:0 auto 30px;
+      position:relative;
+      border-radius:0 0 10px 10px;
+      animation:bounce 2s infinite;
+    }
+
+    .envelope::before{
+      content:'';
+      position:absolute;
+      top:-40px;
+      left:0;
+      border-left:60px solid transparent;
+      border-right:60px solid transparent;
+      border-bottom:40px solid #ff76ad;
+    }
+
+    @keyframes bounce{
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    #typed-text{
+      font-size:1.15rem;
+      line-height:2;
+      white-space:pre-wrap;
+    }
+
+    .signature{
+      margin-top:40px;
+      font-family:'Great Vibes',cursive;
+      font-size:2.5rem;
+      text-align:right;
+      color:#ffd0e7;
+    }
+
+    /* NOTE */
+
+    .sticky-note{
+      width:320px;
+      min-height:320px;
+      background:#ffe66d;
+      color:#6b1b4d;
+      margin:50px auto;
+      padding:30px;
+      border-radius:10px;
+      transform:rotate(-4deg);
+      box-shadow:0 15px 30px #00000055;
+      position:relative;
+      animation:floatNote 3s ease-in-out infinite;
+    }
+
+    @keyframes floatNote{
+      50%{
+        transform:rotate(-2deg) translateY(-10px);
+      }
+    }
+
+    .sticky-note::before{
+      content:'';
+      position:absolute;
+      top:0;
+      right:0;
+      border-width:0 40px 40px 0;
+      border-style:solid;
+      border-color:#fff3 transparent;
+    }
+
+    .sticky-note h3{
+      font-family:'Great Vibes',cursive;
+      font-size:2rem;
+      margin-bottom:20px;
+    }
+
+    .countdown{
+      margin-top:25px;
+      font-weight:600;
+    }
+
+    /* CONTROLS */
+
+    .top-controls{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:120;
+      display:flex;
+      gap:12px;
+    }
+
+    .control-btn{
+      border:none;
+      background:#ffffff22;
+      color:white;
+      padding:12px 18px;
+      border-radius:999px;
+      backdrop-filter:blur(10px);
+      cursor:pointer;
+      transition:.3s;
+      border:1px solid #ffffff22;
+    }
+
+    .control-btn:hover{
+      transform:scale(1.05);
+    }
+
+    .music-player{
+      position:fixed;
+      top:20px;
+      left:20px;
+      z-index:120;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:#ffffff22;
+      padding:12px 18px;
+      border-radius:999px;
+      backdrop-filter:blur(10px);
+    }
+
+    .beat{
+      animation:beat .8s infinite;
+    }
+
+    @keyframes beat{
+      50%{
+        transform:scale(1.2);
+      }
+    }
+
+    input[type="range"]{
+      accent-color:#ff5ea8;
+    }
+
+    @media(max-width:768px){
+      #lock-screen h1{
+        font-size:2.2rem;
+      }
+
+      .section-title{
+        font-size:3rem;
+      }
+
+      .nav{
+        gap:8px;
+        padding:10px;
+      }
+
+      .nav button{
+        width:54px;
+        height:54px;
+      }
+
+      .letter-box{
+        padding:25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <h2>Loading our memories... 💜</h2>
+  </div>
+
+  <!-- FLOATING HEARTS -->
+  <div id="hearts"></div>
+
+  <!-- LOCK SCREEN -->
+  <section id="lock-screen">
+    <h1>Enter the secret code to unlock my heart 💜</h1>
+
+    <input
+      type="password"
+      maxlength="4"
+      class="code-input"
+      id="passcode"
+      placeholder="♡ ♡ ♡ ♡"
+    />
+
+    <button class="unlock-btn" onclick="unlockHeart()">
+      Unlock My Heart 💖
+    </button>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app" class="hidden">
+
+    <!-- MUSIC -->
+    <div class="music-player">
+      <button class="control-btn beat" id="musicBtn">💖</button>
+      <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+    </div>
+
+    <!-- TOP CONTROLS -->
+    <div class="top-controls">
+      <button class="control-btn" onclick="resetExperience()">↩ Back</button>
+      <button class="control-btn" onclick="shareLove()">💌 Share</button>
+    </div>
+
+    <!-- GALLERY -->
+    <section class="section active fade" id="gallery">
+      <h2 class="section-title">Our Memories ✨</h2>
+
+      <div class="gallery-grid">
+
+        <div class="photo">
+          <img src="images/photo1.jpg" alt="">
+        </div>
+
+        <div class="photo">
+          <img src="images/photo2.jpg" alt="">
+        </div>
+
+        <div class="photo">
+          <img src="images/photo3.jpg" alt="">
+        </div>
+
+        <div class="photo">
+          <img src="images/photo4.jpg" alt="">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section class="section" id="letter">
+      <h2 class="section-title">Love Letter 💌</h2>
+
+      <div class="letter-box">
+        <div class="envelope"></div>
+
+        <div id="typed-text"></div>
+
+        <div class="signature">
+          Forever yours 💋
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTE -->
+    <section class="section" id="note">
+      <h2 class="section-title">PS</h2>
+
+      <div class="sticky-note">
+        <h3>Aki,</h3>
+
+        <p>
+          may pinadeliver ako na gift sayo with the help of renz, Hug her when you miss me, you can hingi it na sakanya pero yung isa 15-18 pa dadating, customize kasi sya kaya nadelay ang deliver, I hope you like it ❤</p>
+      </div>
+    </section>
+
+    <!-- NAV -->
+    <div class="nav">
+
+      <button onclick="showSection('gallery')">
+        💕
+        <span class="tooltip">
+          Our memories captured forever ✨
+        </span>
+      </button>
+
+      <button onclick="showSection('letter')">
+        ✉️
+        <span class="tooltip">
+          Read Me 💌
+        </span>
+      </button>
+
+      <button onclick="showSection('note')">
+        📝
+        <span class="tooltip">
+          PS:
+        </span>
+      </button>
+
+      <button id="musicToggle">
+        🎵
+        <span class="tooltip">
+          Toggle our love song 💜
+        </span>
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+    <div class="quote">
+      "Every moment with you feels like a beautiful dream 💖"
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="music/song.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- CONFETTI -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const correctCode = "0913";
+
+    const loader = document.getElementById("loader");
+    const lockScreen = document.getElementById("lock-screen");
+    const app = document.getElementById("app");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicToggle = document.getElementById("musicToggle");
+    const volume = document.getElementById("volume");
+
+    // LOADER
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        loader.style.display = "none";
+      }, 2500);
+    });
+
+    // HEART PARTICLES
+    const hearts = document.getElementById("hearts");
+
+    for(let i=0;i<35;i++){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = ["💖","💜","💕","✨"][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.fontSize = (Math.random()*20+16) + "px";
+      heart.style.animationDuration = (Math.random()*6+6) + "s";
+      heart.style.animationDelay = Math.random()*5 + "s";
+      hearts.appendChild(heart);
+    }
+
+    // UNLOCK
+    function unlockHeart(){
+      const code = document.getElementById("passcode").value;
+
+      if(code === correctCode){
+        lockScreen.style.opacity = "0";
+
+        setTimeout(() => {
+          lockScreen.classList.add("hidden");
+          app.classList.remove("hidden");
+        }, 700);
+
+        music.play();
+
+        confetti({
+          particleCount:250,
+          spread:120,
+          origin:{y:.6}
+        });
+
+      }else{
+        alert("Oops... wrong secret code 💔");
+      }
+    }
+
+    // SECTION SWITCH
+    function showSection(id){
+      document.querySelectorAll(".section")
+        .forEach(sec => sec.classList.remove("active"));
+
+      document.getElementById(id).classList.add("active");
+    }
+
+    // MUSIC
+    musicToggle.addEventListener("click", toggleMusic);
+    musicBtn.addEventListener("click", toggleMusic);
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play();
+        musicBtn.classList.add("beat");
+      }else{
+        music.pause();
+        musicBtn.classList.remove("beat");
+      }
+    }
+
+    volume.addEventListener("input",()=>{
+      music.volume = volume.value;
+    });
+
+    // TYPEWRITER LETTER
+    const letter = `
+Hi aki, honestly I don't know how to start this message but I would like to start it by greeting you a Happy 19 months baby :(( I know were not together na but I would still want to celebrate the love and laughter we have shared for those 19 months. As always, I am grateful and truly happy to have you. 
+
+I know I messed up. I know I hurt you. I know you're disapointed to me. I'm sorry aki. I know this "sorry" can't fix everything but the only way I kniw that can fix that is to fight for my love for you, stand with you and bumawi sayo. That's why I'm here. Yes I choose to stop what we have but it doesn't mean that I don't love you anymore, that I am already pushing you away. I didn't do that para maging malaya na ako and para piliin si roy. I did that for us, for you and ofc for myself. I don't want to fix things while hurting you. I'm sorry I didn't stay, I know it would still hurt you pero mas masasaktan kita if magsstay ako tapos di naman pala ako sigurado sa nararamdaman ko and kakausapin ko sya habang merong tayo which is alam kong ayaw mo. But I hope you understand na it is the only way para mafigure out ko kung ano ba takagang gusto ko. And dun sa break na binigay mo saakin nakapag self reflect ako, nagkausap kami and I figured out na kaya lang ako ganun kasi hindi namin naayos yung dati. Dahil hinayaan nalang namin na basta iwan, without communicating about the problem, I realized na kaya kami ganito pareho, may ilangan at gustong magusap pero nagiiwasan is because may problem pa kaming di naayos noon. We don't have proper closure and so many unsaid feelings na hinihila kami kaya hindi kami nakakalaya sa past. And simula nung nagbreak tayo, walang oras o araw na hindi kita iniisip, walang oras o araw na hindi ako nasaktan, I feel like I am being stab sa dibdib ng paulit ulit. Nafefeel ko yung bigat thinking kung gaano kita nasaktan. Walang araw na hindi ko bliname ang sarili ko. Naiinis ako kung bakit kailangan ko pa yun maramdaman, kung bakit kailangan ko pang maguluhan. But that's how I realized na sobrang linaw sakin na ikaw ang mahal na mahal ko at takot akong mawala ka sakin. That's when I realized na ang need ko lng sakanya is closure and magkaayos kami para mabigyan kami pareho ng peace kasi pareho kaming ayaw ng bumalik sa dati. Ayaw na namin sa isat isa. We only want to clear things and fix it para masara na namin yung hindi humilom na sugat nung past. Sinabi ko sakanya na mahal kita. Ayaw ko na sakanya kasi ikaw parin ang gusto ko. I stand for you. I stand for the man I really loved. I am not expecting for your forgiveness, but I am saying this to explain and clear things to you. 
+
+I'm willing to fix everything and make it right. I know I messed up. I know I hurt you in ways I can't fully take back. But please believe me when I say, I'm not giving up on us. I still believe in what we had-what we have. And I'm ready to do whatever it takes to make things right. I may not have done everything right in the past, but I'm willing to learn, to change, to grow. For you. For me. For us. I want to understand you better, love you better, and give you the kind of peace you deserve. Kasi mahal kita, sobra. And I can't just walk away without trying everything I can to fix this. Let me prove to you that I can be better-not perfect, but better for you. I love you so much. Always have, always will. And I'm still here... hoping for another chance to show it the right way.
+
+I'm not saying na babalik na tayo sa dating tayo. I decided na we can stay like this but I want to talk with you pero casual nalang  kasi ayaw ko po muna since yung sa religion nga, but I just want you to know na mahal na mahal kita and ikaw pa rin ang gusto ko. I will do everything para maassure ka na ikaw pa rin mahal ko kahit walang contact. I will keep you updated sa mga instants ko and sa mga myday ko and magshashare ako sayo sa tiktok and Ig. I will wait for the right time aki. Pero okay lang po kung may magustohan kang iba feel free pero masakit lng para sakin. Pero I will accept if you want to be with other girl while I'm here waiting for you. Sana makapagpaconvert ka na soonest after graduation. I hope you all the best. Ingat palagi and sa school do your best always. 
+
+Since we don't talk the way we used to anymore, I don't really know what your days look like or what you're going through. But somehow, I keep telling myself that this distance is something we both needed. Maybe it's a quiet kind of blessing. even so, I'll always wish you nothing but the best. You're still in my prayers, always. I'll love you from afar, quietly, without expecting anything in return. Please take care of yourself. even from a distance, I'll be here, supporting you in silence. I miss you more than words can explain every single day. But if you're happy, truly happy, then that will always mean more to me than anything else. What we had will forever stay with me, like something precious i'll never let go of I love you... always.
+
+Sana gaya ni Primo you may not have found the reason to stay, but I hope you find a reason to comeback.. 
+Sana pag pwede na, pwede pa...
+`;
+
+    let index = 0;
+
+    function typeWriter(){
+      const typed = document.getElementById("typed-text");
+
+      if(index < letter.length){
+        typed.innerHTML += letter.charAt(index);
+        index++;
+        setTimeout(typeWriter, 28);
+      }
+    }
+
+    setTimeout(typeWriter,3000);
+
+    // LIGHTBOX
+    const photos = document.querySelectorAll(".photo img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+
+    photos.forEach(photo=>{
+      photo.addEventListener("click",()=>{
+        lightbox.classList.add("active");
+        lightboxImg.src = photo.src;
+      });
+    });
+
+    lightbox.addEventListener("click",()=>{
+      lightbox.classList.remove("active");
+    });
+
+
+    // SHARE
+    function shareLove(){
+      if(navigator.share){
+        navigator.share({
+          title:"Our Secret Love Page 💜",
+          text:"A little secret made with love 💖",
+          url:window.location.href
+        });
+      }else{
+        alert("Sharing supported on mobile browsers 💌");
+      }
+    }
+
+    // RESET
+    function resetExperience(){
+      music.pause();
+      app.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      lockScreen.style.opacity = "1";
+      document.getElementById("passcode").value = "";
+    }
+  </script>
+
+</body>
+</html>
